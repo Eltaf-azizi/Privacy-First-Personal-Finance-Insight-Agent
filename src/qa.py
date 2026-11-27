@@ -26,3 +26,23 @@ def _fmt(x) -> str:
 def _month_num(name: str) -> int | None:
     name = name.lower()
     return MONTHS.index(name) + 1 if name in MONTHS else None
+
+
+
+def answer_question(q: str, df: pd.DataFrame, use_llm: bool = False) -> str:
+    ql = q.lower().strip()
+    audit("QA_QUERY", q[:80])
+
+    # 1. "how much on X in Y?"
+    m = re.search(r"how much (?:on|for) (\w+) in (\w+)", ql)
+    if m:
+        cat, month = m.group(1), _month_num(m.group(2))
+        if month:
+            sub = df[(df["category"].str.lower() == cat) &
+                     (df["date"].dt.month == month)]
+            if sub.empty:
+                return f"No {cat} transactions found in {MONTHS[month-1].title()}."
+            return (f"You spent {_fmt(sub['amount'].sum())} on {cat} "
+                    f"in {MONTHS[month-1].title()} across {len(sub)} transactions.")
+
+    
