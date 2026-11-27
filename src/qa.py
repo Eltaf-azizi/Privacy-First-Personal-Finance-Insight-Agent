@@ -46,3 +46,23 @@ def answer_question(q: str, df: pd.DataFrame, use_llm: bool = False) -> str:
                     f"in {MONTHS[month-1].title()} across {len(sub)} transactions.")
 
     
+    # 2. "how much on X?"
+    m = re.search(r"how much (?:on|for) (\w+)\s*\??$", ql)
+    if m:
+        cat = m.group(1)
+        sub = df[df["category"].str.lower() == cat]
+        if sub.empty:
+            return f"I found no transactions in category '{cat}'."
+        return f"You spent {_fmt(sub['amount'].sum())} on {cat} in total."
+
+
+    # 3. biggest / most
+    if any(w in ql for w in ("biggest", "most", "top", "highest")):
+        sc = spend_by_category(df)
+        if sc.empty:
+            return "No spend data available."
+        row = sc.iloc[0]
+        return f"Your biggest spending category is {row['category']} " \
+               f"({_fmt(row['amount'])}, {row['pct']}% of total)."
+
+    
