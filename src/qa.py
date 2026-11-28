@@ -65,4 +65,22 @@ def answer_question(q: str, df: pd.DataFrame, use_llm: bool = False) -> str:
         return f"Your biggest spending category is {row['category']} " \
                f"({_fmt(row['amount'])}, {row['pct']}% of total)."
 
+
+    # 4. total spend
+    if "total" in ql:
+        total = abs(df[df["amount"] < 0]["amount"].sum())
+        return f"Your total spending is {_fmt(total)} across {len(df)} transactions."
+
+
+    # 5. anomalies
+    if any(w in ql for w in ("anomal", "unusual", "flag", "suspicious")):
+        if "is_anomaly" not in df.columns:
+            from .anomaly import flag_anomalies
+            df = flag_anomalies(df)
+        n = int(df["is_anomaly"].sum())
+        if n == 0:
+            return "No unusual transactions detected."
+        return f"I flagged {n} unusual transactions. " \
+               f"Ask 'show anomalies' for details."
+
     
