@@ -103,3 +103,36 @@ def answer_question(q: str, df: pd.DataFrame, use_llm: bool = False) -> str:
             return f"There are {n} transactions in {MONTHS[month-1].title()}."
 
     
+    # 8. "last month" summary
+    if "last month" in ql:
+        ms = monthly_summary(df)
+        if ms.empty:
+            return "No data available."
+        row = ms.iloc[-1]
+        return (f"Last month ({row['month'].strftime('%B %Y')}) you spent "
+                f"{_fmt(row['spent'])} and earned {_fmt(row['earned'])}.")
+
+
+    # Fallback — local LLM phrases an answer from aggregates only
+    if use_llm:
+        summary = spend_by_category(df).to_string(index=False)
+        url = get("categorise", "llm_endpoint")
+        assert_local(url)
+        import requests
+        try:
+            r = requests.post(url, timeout=30, json={
+                "model": get("categorise", "llm_model", "llama3.2"),
+                "prompt": f"Spending summary:\n{summary}\nQuestion: {q}\nAnswer:",
+                "stream": False,
+            })
+            return r.json().get("response", "").strip()
+        except Exception as e:
+            _log.warning("LLM Q&A fallback failed: %s", e)
+
+    return ("I couldn't parse that. Try asking:\n"
+            "• how much on dining in march?\n"
+            "• what is my biggest category?\n"
+            "• what is my total spend?\n"
+            "• how many transactions in january?\n"
+            "• compare groceries and dining\n"
+            "• are there any unusual transactions?")
