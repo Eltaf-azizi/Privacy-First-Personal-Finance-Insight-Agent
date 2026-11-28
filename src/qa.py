@@ -84,3 +84,22 @@ def answer_question(q: str, df: pd.DataFrame, use_llm: bool = False) -> str:
                f"Ask 'show anomalies' for details."
 
     
+    # 6. comparison "compare X and Y"
+    m = re.search(r"compare (\w+) and (\w+)", ql)
+    if m:
+        a, b = m.group(1), m.group(2)
+        sa = df[df["category"].str.lower() == a]["amount"].sum()
+        sb = df[df["category"].str.lower() == b]["amount"].sum()
+        return f"{a.title()}: {_fmt(sa)} | {b.title()}: {_fmt(sb)}. " \
+               f"You spent more on {a.title() if abs(sa) > abs(sb) else b.title()}."
+
+
+    # 7. "how many transactions in <month>"
+    m = re.search(r"how many transactions in (\w+)", ql)
+    if m:
+        month = _month_num(m.group(1))
+        if month:
+            n = int((df["date"].dt.month == month).sum())
+            return f"There are {n} transactions in {MONTHS[month-1].title()}."
+
+    
