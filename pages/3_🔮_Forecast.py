@@ -26,3 +26,20 @@ if fc["value"]:
                              marker=dict(size=15, color="red"),
                              name="Forecast"))
     st.plotly_chart(fig, use_container_width=True)
+
+# Savings goal
+st.subheader("🎯 Savings goal tracker")
+goal = st.number_input("Monthly spending goal (£)", 50, 10000, 500)
+sv = savings_tracker(df, goal)
+st.dataframe(sv, use_container_width=True)
+
+# Category budgets
+st.subheader("💰 Category budgets (latest month)")
+sc = spend_by_category(df)
+default_budgets = {row["category"]: float(row["amount"] / max(len(sv),1))
+                   for _, row in sc.iterrows()}
+budgets = {}
+for cat, dflt in default_budgets.items():
+    budgets[cat] = st.number_input(f"{cat} budget", 0.0, 10000.0, round(dflt, 2))
+bdf = category_budgets(df, budgets)
+st.dataframe(bdf, use_container_width=True)
