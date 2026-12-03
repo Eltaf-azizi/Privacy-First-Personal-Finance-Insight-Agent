@@ -4,14 +4,14 @@
 > **Q2 · Economics · 26, 30h over 4 weeks · Prerequisites: pandas, E1**
 
 
-Hey 👋 I'm a 17-year-old student who got tired of handing my bank CSV to random budgeting apps that upload everything to a server I'll never see. So for this quarter's project I built an agent that reads your transaction CSV, categorises it, spots weird spending, and answers questions like *"how much did I spend on food in March?"* — **entirely on your machine**.
+Hey I'm a 17-year-old student who got tired of handing my bank CSV to random budgeting apps that upload everything to a server I'll never see. So for this quarter's project I built an agent that reads your transaction CSV, categorises it, spots weird spending, and answers questions like *"how much did I spend on food in March?"* — **entirely on your machine**.
 
 No cloud. No API keys leaving your laptop. No "we take your privacy seriously" marketing fluff. Just pandas, SQLite, a local LLM, and Streamlit.
 
 ---
 
 
-## ✨ What it does
+## What it does
 
 - **Imports any bank CSV** with a configurable column mapping (because every bank names their columns differently).
 - **Categorises transactions** with rules first, and only asks the local LLM when the rule is unsure.
@@ -20,6 +20,28 @@ No cloud. No API keys leaving your laptop. No "we take your privacy seriously" m
 - **Charts** for spend by category and spend over time.
 - **Runs 100% locally.** Documented guarantee, not a vibe.
 
+
+---
+
+## The Privacy Guarantee (the whole point)
+
+
+This is the part I care most about. Financial data is about as personal as it gets, and most "free" budgeting apps monetise exactly that data.
+
+**Here is the guarantee, stated plainly:**
+
+
+> No transaction row, no account balance, no question you type, and no LLM prompt ever leaves the machine running this app.
+
+
+**How that is enforced:**
+
+1. **Storage is local SQLite.** The database file lives in your project folder. There is no sync, no backup-to-cloud, no telemetry[reference:0].
+2. **The LLM runs locally via Ollama.** Ollama runs a model on your own hardware. The Python SDK talks to `http://127.0.0.1:11434` — localhost, not the internet[reference:1].
+3. **No external API calls anywhere in the code.** You can literally unplug your Wi-Fi after setup and the app still works.
+4. **No analytics, no crash reporting, no "anonymous usage data."** If I wanted your data I'd have to break into your house.
+
+> **The only exception:** if you manually choose a *free cloud API* instead of Ollama (some people do this on low-spec laptops), you are responsible for anonymising the data first. The default and recommended path is Ollama + local model. The README for that path is what you're reading.
 
 ---
 
