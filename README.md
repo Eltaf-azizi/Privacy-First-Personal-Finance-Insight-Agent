@@ -45,3 +45,17 @@ This is the part I care most about. Financial data is about as personal as it ge
 
 ---
 
+
+## 🛠 Tech stack
+
+
+| Layer | Tool | Why I picked it |
+|---|---|---|
+| Data wrangling | **pandas** | Prerequisite for the quarter, and honestly the right tool. |
+| Local database | **SQLite** | Built into Python, zero setup, single file[reference:2]. |
+| Local LLM | **Ollama** | Easiest way to run a model locally; Python SDK is clean[reference:3]. |
+| UI | **Streamlit** | Turns a Python script into a dashboard without me learning React. |
+| Charts | **Plotly** (via Streamlit) | Interactive pie + line charts for free. |
+
+---
+
