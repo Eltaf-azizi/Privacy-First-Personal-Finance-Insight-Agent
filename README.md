@@ -101,3 +101,13 @@ streamlit run app.py
 Open http://localhost:8501. Done.
 ```
 
+
+## What I got stuck on (and how I fixed it)
+
+1. My rules only covered 60% of rows. I added more merchant patterns and a case-insensitive regex join, and got to 91%. The lesson: rules are boring but they work.
+
+2. The LLM categoriser was slow. I made it batch the unclear rows into one prompt instead of one call per transaction.
+
+3. Streamlit re-ran the whole script on every click. @st.cache_data saved my life here — cache the CSV load and the analysis results.
+
+
