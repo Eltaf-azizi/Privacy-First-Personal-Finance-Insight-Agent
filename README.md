@@ -81,3 +81,23 @@ ollama pull llama3.2:3b
 ```
 
 Hardware note: llama3.2:3b is a good balance. If your laptop is struggling, try gemma3:1b or qwen3:0.6b. The app does not need a GPU, but it's much faster if you have one.
+
+
+3. Add your CSV
+
+Drop your bank export into data/transactions.csv. Then edit config.yaml to map your bank's column names:
+
+```yaml
+column_mapping:
+  date: "Transaction Date"
+  description: "Narrative"
+  amount: "Amount"
+  balance: "Balance"       # optional
+```
+4. Run it
+
+```bash
+streamlit run app.py
+Open http://localhost:8501. Done.
+```
+
