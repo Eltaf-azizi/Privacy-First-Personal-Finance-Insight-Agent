@@ -59,3 +59,25 @@ This is the part I care most about. Financial data is about as personal as it ge
 
 ---
 
+
+## 🚀 Setup
+
+### 1. Clone and install
+
+```bash
+git clone https://github.com/YOUR_USERNAME/e6-privacy-first-finance-agent.git
+cd e6-privacy-first-finance-agent
+python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+2. Install Ollama and pull a small model
+
+Download Ollama from ollama.com/download. Then:
+
+```bash
+ollama pull llama3.2:3b
+```
+
+Hardware note: llama3.2:3b is a good balance. If your laptop is struggling, try gemma3:1b or qwen3:0.6b. The app does not need a GPU, but it's much faster if you have one.
