@@ -119,3 +119,38 @@ with small runnable snippets.
 
 ---
 
+## 1. Importing a CSV with a configurable column mapping
+
+**Core functions:** `pd.read_csv`, `df.rename`, `df.pipe`
+
+The problem: every bank names columns differently. One says `"Transaction Date"`, another says `"Date"`. You want the user to tell the app the mapping, not hard-code it.
+
+```python
+import pandas as pd
+import yaml
+
+def load_transactions(csv_path: str, config_path: str = "config.yaml") -> pd.DataFrame:
+    with open(config_path) as f:
+        cfg = yaml.safe_load(f)
+
+    mapping = cfg["column_mapping"]
+    df = pd.read_csv(csv_path)
+
+    # Rename only the columns that exist in the mapping
+    rename_dict = {src: dst for dst, src in mapping.items() if src in df.columns}
+    df = df.rename(columns=rename_dict)
+
+    # Ensure required columns exist
+    for required in ["date", "description", "amount"]:
+        if required not in df.columns:
+            raise ValueError(f"Missing required column after mapping: {required}")
+
+    # Parse date and coerce amount to numeric
+    df["date"] = pd.to_datetime(df["date"], errors="coerce")
+    df["amount"] = pd.to_numeric(df["amount"], errors="coerce")
+
+    # Drop rows that couldn't be parsed
+    df = df.dropna(subset=["date", "amount"])
+
+    return df
+```
