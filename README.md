@@ -110,4 +110,12 @@ Open http://localhost:8501. Done.
 
 3. Streamlit re-ran the whole script on every click. @st.cache_data saved my life here — cache the CSV load and the analysis results.
 
+---
+
+# Learning Notes: the functions and concepts behind every step
+
+Now the teaching part. I'll walk through each requirement and explain the actual pandas / SQLite / Ollama / Streamlit functions you need,
+with small runnable snippets.
+
+---
 
