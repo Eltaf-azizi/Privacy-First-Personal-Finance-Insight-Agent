@@ -100,7 +100,57 @@ column_mapping:
 streamlit run app.py
 Open http://localhost:8501. Done.
 ```
+## Project Stucture 
 
+```
+finance-agent/
+├── data/
+│   ├── fake_transactions.csv
+│   ├── transactions.db
+│   └── logs/
+├── config/
+│   └── config.yaml
+├── src/
+│   ├── __init__.py
+│   ├── config.py           # Config loading
+│   ├── logger.py           # Logging setup
+│   ├── ingest.py           # CSV loading + auto-detect
+│   ├── validate.py         # Data validation
+│   ├── categorise.py       # Rules + LLM + ML
+│   ├── merchant.py         # Merchant normalization
+│   ├── analytics.py        # Summaries, trends
+│   ├── anomaly.py          # Multiple anomaly methods
+│   ├── forecast.py         # Forecasting
+│   ├── savings.py          # Savings goals
+│   ├── budget.py           # Budget tracking
+│   ├── recurring.py        # Recurring transactions
+│   ├── qa.py               # NL Q&A
+│   ├── storage.py          # SQLite
+│   └── privacy.py          # Network monitor
+├── tests/
+│   ├── test_ingest.py
+│   ├── test_categorise.py
+│   ├── test_analytics.py
+│   └── test_qa.py
+├── app.py                  # Streamlit main
+├── pages/
+│   ├── 1_Dashboard.py
+│   ├── 2_Transactions.py
+│   ├── 3_Insights.py
+│   ├── 4_Q&A.py
+│   └── 5_Settings.py
+├── cli.py                  # CLI interface
+├── make_fake_data.py
+├── check_rules.py
+├── test_analytics.py
+├── check_qa.py
+├── check_all.py
+├── requirements.txt
+├── privacy.md
+├── README.md
+├── EVIDENCE.md
+└── pyproject.toml
+```
 
 ## What I got stuck on (and how I fixed it)
 
