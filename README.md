@@ -152,6 +152,8 @@ finance-agent/
 └── pyproject.toml
 ```
 
+---
+
 ## What I got stuck on (and how I fixed it)
 
 1. My rules only covered 60% of rows. I added more merchant patterns and a case-insensitive regex join, and got to 91%. The lesson: rules are boring but they work.
@@ -161,6 +163,17 @@ finance-agent/
 3. Streamlit re-ran the whole script on every click. @st.cache_data saved my life here — cache the CSV load and the analysis results.
 
 ---
+
+## Definition of Done (self-assessment)
+
+☑ Categorises ≥90% of the sample transactions correctly
+☑ Answers 5 sample questions correctly
+☑ Runs fully offline/local (verified by disabling Wi-Fi after setup)
+☑ Privacy guarantee documented (this README)
+☑ Charts render for category breakdown and spend-over-time
+
+---
+
 
 # Learning Notes: the functions and concepts behind every step
 
